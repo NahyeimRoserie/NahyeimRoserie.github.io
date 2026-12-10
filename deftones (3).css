@@ -2,8 +2,14 @@
 :root{--bg:#090000;--panel:#101010;--text:#fff;--muted:#b9b5b5;--red:#ff0202;--red2:#5b0202;--line:rgba(255,255,255,.17);--lime:#d8ff9a}
 *{margin:0;padding:0;box-sizing:border-box;text-decoration:none;scroll-behavior:smooth;font-family:Inter,Arial,sans-serif}
 html{font-size:62.5%;overflow-x:hidden}
-body{background:var(--bg);color:var(--text);font-size:1.6rem;line-height:1.65}
-a{color:inherit}.header{position:fixed;top:0;left:0;width:100%;padding:1.8rem 7%;display:flex;justify-content:space-between;align-items:center;gap:2rem;background:rgba(0,0,0,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:1000}
+body{background:var(--bg);
+     color:var(--text);
+     font-size:1.6rem;
+     line-height:1.65}
+a{color:inherit}
+.header
+{position:fixed;top:0;left:0;width:100%;padding:1.8rem 7%;
+ display:flex;justify-content:space-between;align-items:center;gap:2rem;background:rgba(0,0,0,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:1000}
 .logo{font-size:2.4rem;font-weight:800;letter-spacing:-.08em}.logo span,.accent{background:linear-gradient(270deg,#ff0202,#8b0000);background-clip:text;-webkit-background-clip:text;color:transparent}
 .navbar{display:flex;align-items:center;gap:2.5rem}.navbar a{font-size:1.35rem;color:#ddd;border-bottom:2px solid transparent;padding:.5rem 0;transition:.25s}.navbar a:hover,.navbar a.active{color:#fff;border-color:var(--red)}
 .menu-toggle{display:none;background:none;border:0;color:var(--red);font-size:2.8rem;cursor:pointer}
