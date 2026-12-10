@@ -1,17 +1,296 @@
-<!DOCTYPE html>​
-<html lang="en">​
-<head>​
-    <meta charset="UTF-8">​
-    <meta name="viewport" content="width=device-width, initial-
-scale=1.0">​
-    <title>Web Design, Graphics and Theory</title>​
-</head>​
-<body>​
-    <h1>I Com 370 Weekly Progress.</h1>​
-    <h2>In Class excercises.</h2>​
-    <img src="https://preview.redd.it/the-original-screaming-crying-cat-
-meme-image-and-the-cat-v0-
-9jtpohdc29pe1.png?width=300&format=png&auto=webp&s=d5ee76c
-b8488819d2830d7eb4a353c272134a5ab">​
-</body>​
-</html>​
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A Deftones fan website project by Nahyeim Roserie.">
+<title>Deftones | Fan Project</title>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --ink:#0a0606;
+  --paper:#ece4d6;
+  --red:#d10a0a;
+  --dim:#8a7f72;
+  --rail:84px;
+  --head:Impact,"Arial Narrow Bold","Haettenschweiler",sans-serif;
+  --mono:"Courier New",Courier,monospace;
+  --body:Georgia,"Times New Roman",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:100%}
+body{background:var(--ink);color:var(--paper);font-family:var(--body);line-height:1.65;padding-left:var(--rail)}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;
+  background-image:repeating-radial-gradient(circle at 17% 32%,#fff 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+
+/* side rail */
+.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);background:var(--red);color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:1.2rem 0;z-index:40;border-right:4px solid var(--ink)}
+.rail .mark{writing-mode:vertical-rl;transform:rotate(180deg);font:2rem/1 var(--head);letter-spacing:.15em;text-decoration:none}
+.rail nav{display:flex;flex-direction:column;gap:.9rem}
+.rail nav a{font:.8rem var(--mono);text-decoration:none;text-align:center;padding:.15rem .3rem;border:1px solid transparent}
+.rail nav a:hover,.rail nav a.on{background:var(--ink);color:var(--paper)}
+.rail .yr{font:.7rem var(--mono);writing-mode:vertical-rl}
+
+/* pages */
+.js .page{display:none}
+.js .page.active{display:block;animation:in .45s ease}
+.js #home.active{display:grid}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.page{padding:6rem 7vw 4rem;position:relative;overflow:hidden;min-height:calc(100vh - 4rem)}
+.num{font-family:var(--head);font-size:clamp(7rem,18vw,16rem);line-height:.8;color:transparent;-webkit-text-stroke:2px var(--red);position:absolute;right:3vw;top:1.5rem;opacity:.55;pointer-events:none}
+.tag{font:.85rem var(--mono);text-transform:uppercase;letter-spacing:.2em;color:var(--red);margin-bottom:.8rem}
+h1,h2{font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:.92}
+h2{font-size:clamp(3.2rem,8vw,7rem);margin-bottom:2.5rem;max-width:12ch}
+h2 em{font-style:normal;color:var(--red)}
+p{max-width:60ch;margin-bottom:1.1rem;font-size:1.1rem}
+.cap{font:.8rem var(--mono);color:var(--dim);margin-top:.5rem}
+
+/* pager */
+.pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:4rem;padding-top:1.5rem;border-top:3px solid var(--paper)}
+
+/* home */
+#home{min-height:100vh;grid-template-columns:1.3fr 1fr;gap:4vw;align-items:center}
+#home h1{font-size:clamp(5rem,15vw,13rem)}
+#home h1 span{color:var(--red);display:block;margin-left:.6em}
+#home .lede{margin-top:2rem;border-left:4px solid var(--red);padding-left:1rem}
+.btns{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.btn{display:inline-block;font:1rem var(--mono);text-transform:uppercase;letter-spacing:.1em;text-decoration:none;padding:.8rem 1.4rem;
+  background:var(--paper);color:var(--ink);box-shadow:5px 5px 0 var(--red);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--red)}
+.btn.alt{background:transparent;color:var(--paper);border:2px solid var(--paper)}
+.sleeve{transform:rotate(3deg);background:var(--paper);padding:.9rem .9rem 2.4rem;box-shadow:12px 12px 0 var(--red)}
+.sleeve img{width:100%;aspect-ratio:1;object-fit:cover;background:#222}
+.sleeve .cap{color:var(--ink)}
+
+.two{display:grid;grid-template-columns:1fr 1.2fr;gap:5vw;align-items:start}
+.photo{background:var(--paper);padding:.7rem .7rem 1.8rem;box-shadow:10px 10px 0 var(--red);transform:rotate(-2deg)}
+.photo img{width:100%;background:#222}
+.photo .cap{color:var(--ink)}
+.todo{border:2px dashed var(--dim);padding:1rem;font:.9rem var(--mono);color:var(--dim);margin-bottom:1.2rem}
+.lineup{margin-top:3rem;border-top:3px solid var(--paper)}
+.lineup div{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--dim)}
+.lineup b{font:1.6rem var(--head);text-transform:uppercase;font-weight:400}
+.lineup span{font:.85rem var(--mono);color:var(--dim);text-align:right}
+
+.ledger{border-top:3px solid var(--paper)}
+.row{display:grid;grid-template-columns:minmax(6rem,12rem) 1fr;gap:2rem;align-items:baseline;padding:1.2rem 0;border-bottom:1px solid var(--dim)}
+.row .y{font:clamp(2.5rem,6vw,4.5rem) var(--head);color:transparent;-webkit-text-stroke:1.5px var(--paper);transition:.2s}
+.row:hover .y{color:var(--red);-webkit-text-stroke-color:var(--red)}
+.row p{margin:0}
+
+.crate{display:flex;gap:2rem;overflow-x:auto;padding:1.5rem 7vw 3rem;margin:0 -7vw;scroll-snap-type:x proximity}
+.rec{flex:0 0 240px;scroll-snap-align:start;background:var(--paper);color:var(--ink);padding:.6rem .6rem 1rem;box-shadow:7px 7px 0 var(--red);transition:transform .2s}
+.rec:nth-child(odd){transform:rotate(-1.5deg)}
+.rec:nth-child(even){transform:rotate(1.5deg) translateY(1rem)}
+.rec:hover{transform:rotate(0) translateY(-6px)}
+.rec img{width:100%;aspect-ratio:1;object-fit:cover;background:#2a2a2a}
+.rec h3{font:1.5rem var(--head);font-weight:400;text-transform:uppercase;margin-top:.6rem;line-height:1}
+.rec small{font:.8rem var(--mono);color:var(--red)}
+.notes{margin-top:3rem;columns:2 22rem;column-gap:3rem}
+.notes p{break-inside:avoid;font-size:1rem}
+.notes b{font-family:var(--head);font-weight:400;font-size:1.25rem;text-transform:uppercase;color:var(--red);display:block}
+.stamp{margin-top:2rem;display:inline-block;border:2px solid var(--red);color:var(--red);font:.8rem var(--mono);padding:.6rem 1rem;transform:rotate(-1deg);max-width:50ch}
+
+.collage{display:grid;grid-template-columns:repeat(6,1fr);gap:1.2rem;align-items:center}
+.collage .photo{padding:.5rem .5rem 1.2rem}
+.collage .a{grid-column:1/4;transform:rotate(-2deg)}
+.collage .b{grid-column:4/7;transform:rotate(2deg);margin-top:3rem}
+.collage .c{grid-column:2/6;transform:rotate(-1deg)}
+
+footer{padding:2rem 7vw;font:.8rem var(--mono);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;color:var(--dim);border-top:3px solid var(--paper)}
+
+@media(max-width:850px){
+  :root{--rail:0px}
+  body{padding-top:3.2rem}
+  .rail{bottom:auto;right:0;width:100%;height:3.2rem;flex-direction:row;padding:0 .8rem;border-right:0;border-bottom:4px solid var(--ink)}
+  .rail .mark{writing-mode:horizontal-tb;transform:none;font-size:1.5rem}
+  .rail nav{flex-direction:row;gap:.2rem;overflow-x:auto}
+  .rail .yr{display:none}
+  #home,.two{grid-template-columns:1fr}
+  .collage .a,.collage .b,.collage .c{grid-column:1/7;margin-top:0}
+  .row{grid-template-columns:1fr;gap:.3rem}
+  .page{padding:4.5rem 6vw 3rem}
+}
+</style>
+</head>
+<body>
+
+<aside class="rail">
+  <a class="mark" href="#home">DEFTONES</a>
+  <nav>
+    <a href="#home" title="Home">00</a>
+    <a href="#inspiration" title="Inspiration">01</a>
+    <a href="#band" title="The Band">02</a>
+    <a href="#history" title="History">03</a>
+    <a href="#albums" title="Albums">04</a>
+    <a href="#moodboard" title="Mood Board">05</a>
+  </nav>
+  <span class="yr">1988—NOW</span>
+</aside>
+
+<main>
+
+<!-- PAGE 00: HOME -->
+<section class="page" id="home" data-title="Home">
+  <div>
+    <div class="tag">Fan project · COM 370</div>
+    <h1>Def<span>tones</span></h1>
+    <p class="lede">A fan-made guide to the band, its history and its records.</p>
+    <div class="btns">
+      <a class="btn" href="#albums">Albums</a>
+      <a class="btn alt" href="#history">History</a>
+    </div>
+  </div>
+  <figure class="sleeve">
+    <img src="assets/diamond-eyes.jpg" alt="Diamond Eyes album cover with a white owl">
+    <figcaption class="cap">Diamond Eyes, 2010</figcaption>
+  </figure>
+</section>
+
+<!-- PAGE 01: INSPIRATION -->
+<section class="page" id="inspiration" data-title="Inspiration">
+  <div class="num">01</div>
+  <div class="tag">Why this band</div>
+  <h2>The <em>Inspiration</em></h2>
+  <div class="two">
+    <figure class="photo">
+      <img src="assets/diamond-eyes.jpg" alt="Diamond Eyes cover" loading="lazy">
+      <figcaption class="cap"></figcaption>
+    </figure>
+    <div>
+      <p>"My introduction to Deftones came through childhood viewing of Dragon Ball Z. I first heard the band during the climax of Dragon Ball Z: Cooler's Revenge, an experience that opened the door to an entirely new genre and sound."</p>
+    </div>
+  </div>
+  <div class="pager"><a class="btn alt" href="#home">← Home</a><a class="btn" href="#band">The Band →</a></div>
+</section>
+
+<!-- PAGE 02: BAND -->
+<section class="page" id="band" data-title="The Band">
+  <div class="num">02</div>
+  <div class="tag">The lineup</div>
+  <h2>The <em>Band</em></h2>
+  <div class="two">
+    <div>
+      <div class="todo">
+    </div>
+    <figure class="photo" style="transform:rotate(2deg)">
+      <img src="assets/band-member.jpg" alt="Band member on stage behind a keyboard rig" loading="lazy">
+      <figcaption class="cap">On stage</figcaption>
+    </figure>
+  </div>
+  <div class="lineup">
+    <div><b>Chino Moreno</b><span>vocalist · Chino Moreno is the lead vocalist and a guitarist of Deftones, which he co-founded in Sacramento in 1988. Known for a range that runs from soft, melodic singing to intense screams, he is the band's primary lyricist and has also recorded with side projects such as Team Sleep, Crosses and Palms.</span></div>
+    <div><b>Stephen Carpenter</b><span>guitarist · Stephen Carpenter is the guitarist and co-founder of Deftones. He is known for his heavy, down-tuned guitar style and has been a consistent member of the band since its inception in 1988.</span></div>
+    <div><b>Abe Cunningham</b><span>drummer · Abe Cunningham is the drummer and co-founder of Deftones. He is recognized for his dynamic drumming style and has been with the band since its formation in 1988.</span></div>
+    <div><b>Chi Cheng</b><span>bass · Chi Cheng was the bassist and backing vocalist of Deftones from the early 1990s until 2008. A poet as well as a musician, he played on the band's first five albums. His 2008 car accident halted work on the planned album Eros, and he passed away in 2013.</span></div>
+    <div><b>Sergio Vega</b><span>bass · Sergio Vega has been the bassist for Deftones since 2008, taking over from the late Chi Cheng.</span></div>
+  </div>
+  <div class="pager"><a class="btn alt" href="#inspiration">← Inspiration</a><a class="btn" href="#history">History →</a></div>
+</section>
+
+<!-- PAGE 03: HISTORY -->
+<section class="page" id="history" data-title="History">
+  <div class="num">03</div>
+  <div class="tag">1988 to now</div>
+  <h2>The <em>History</em></h2>
+  <div class="ledger">
+    <div class="row"><div class="y">1988</div><p>Deftones formed in Sacramento, California.
+The founding members were guitarist Stephen Carpenter, drummer Abe Cunningham and vocalist Chino Moreno. They were teenagers who knew each other from local friendships and skateboarding.
+They started out jamming and playing local shows. Chi Cheng joined on bass a couple of years later, and Frank Delgado joined later still (around 1999).
+The band stayed in the local scene for years before releasing Adrenaline in 1995.</p></div>
+    <div class="row"><div class="y">1995</div><p>Deftones released their debut album, Adrenaline, on Maverick Records.
+It came out in the fall of 1995 and was produced by Terry Date. Songs from it include "Bored," "7 Words" and "Lifter." Your slides mention "7 Words" and "Lifter."
+The album started the band's national profile after years in the Sacramento scene. They toured heavily to support it.</p></div>
+    <div class="row"><div class="y">1997</div><p>Deftones released their second album, Around the Fur, on Maverick Records.
+It came out in October 1997 and was produced by Terry Date.
+Songs from it include "My Own Summer (Shove It)," "Be Quiet and Drive (Far Away)" and "Lhabia."
+Your slides say it solidified the band's reputation in the metal community.</p></div>
+    <div class="row"><div class="y">2000</div><p>In 2000, Deftones released their third album, White Pony. A shift toward a more experimental sound, it included songs such as "Change (In the House of Flies)" and "Elite," and is widely regarded as one of the band's defining records.</p></div>
+    <div class="row"><div class="y">2003</div><p>n 2003, Deftones released their fourth album, the self-titled Deftones. It debuted at number 2 on the US Billboard 200 and included songs such as "Minerva" and "Hexagrama."</p></div>
+    <div class="row"><div class="y">2006</div><p>Deftones released their fifth album, Saturday Night Wrist, on Maverick Records.
+It came out in October 2006 (from memory).
+Bob Ezrin and Shaun Lopez were among the producers, and Terry Date worked on the earlier sessions before leaving the project.
+Songs from it include "Hole in the Earth," "Rapture," "Beware" and "Pink Cellphone."
+Your slides say it was tied to personal and creative struggles. Recording was long and tense, and the unreleased Eros was shelved during this period.</p></div>
+    <div class="row"><div class="y">2008</div><p>In November 2008, bassist Chi Cheng was seriously injured in a car accident (from memory).
+The injury left him in a minimally conscious state, and he was unable to return to the band.
+The band had been working on a new album titled Eros, and production was halted after the accident.
+Eros stayed unreleased for years. A version later surfaced in 2023, which I'm less sure about.
+Chi Cheng died in April 2013 (from memory), which matches the "1970–2013" on your Band page.
+Sergio Vega, formerly of Quicksand, took over on bass. Your slides mention his tenure.</p></div>
+    <div class="row"><div class="y">2010+</div><p>From 2010 onward, Deftones released Diamond Eyes (2010), Koi No Yokan (2012), Gore (2016) and Ohms (2020). After bassist Sergio Vega left in 2021, Fred Sablan took his place. In 2025, the band released Private Music, their tenth studio album and the longest gap between records in their career. In 2026 they toured Europe and North America and headlined their own festival, Día de los Deftones, in San Diego.</p></div>
+  </div>
+  <div class="pager"><a class="btn alt" href="#band">← The Band</a><a class="btn" href="#albums">Albums →</a></div>
+</section>
+
+<!-- PAGE 04: ALBUMS -->
+<section class="page" id="albums" data-title="Albums">
+  <div class="num">04</div>
+  <div class="tag">Visual timeline</div>
+  <h2>The <em>Records</em></h2>
+  <div class="crate">
+    <article class="rec"><img src="assets/adrenaline.jpg" alt="Adrenaline cover"><h3>Adrenaline</h3><small>1995</small></article>
+    <article class="rec"><img src="assets/around-the-fur-album.jpg" alt="Around the Fur cover"><h3>Around the Fur</h3><small>1997</small></article>
+    <article class="rec"><img src="assets/white-pony-album.jpg" alt="White Pony cover"><h3>White Pony</h3><small>2000</small></article>
+    <article class="rec"><img src="assets/deftones-album.jpg" alt="Deftones cover" ><h3>Deftones</h3><small>2003</small></article>
+    <article class="rec"><img src="assets/saturday-night-wrist.jpg" alt="Saturday Night Wrist cover"><h3>Saturday Night Wrist</h3><small>2006</small></article>
+    <article class="rec"><img src="assets/diamond-eyes.jpg" alt="Diamond Eyes cover"><h3>Diamond Eyes</h3><small>2010</small></article>
+    <article class="rec"><img src="assets/koi-no-yokan.jpg" alt="Koi No Yokan cover"><h3>Koi No Yokan</h3><small>2012</small></article>
+    <article class="rec"><img src="assets/gore.jpg" alt="Gore cover" ><h3>Gore</h3><small>2016</small></article>
+    <article class="rec"><img src="assets/ohms.jpg" alt="Ohms cover"><h3>Ohms</h3><small>2020</small></article>
+  </div>
+  <div class="notes">
+    <p><b>Adrenaline · 1995</b>The presentation describes the debut as raw and energetic, highlighting “7 Words” and “Lifter.”</p>
+    <p><b>Around the Fur · 1997</b>The album solidified the band's reputation in the metal community.</p>
+    <p><b>White Pony · 2000</b>A shift toward a more experimental sound, with “Elite” mentioned.</p>
+    <p><b>Deftones · 2003</b>The self-titled fourth album debuted at number 2 on the US Billboard 200.</p>
+    <p><b>Saturday Night Wrist · 2006</b>Connected with personal and creative struggles.</p>
+    <p><b>Eros</b>Unreleased. Production halted after Chi Cheng's 2008 car accident.</p>
+    <p><b>Later records</b>The slides mention Sergio Vega's tenure on bass and the band's continued releases.</p>
+  </div>
+  <div class="stamp">Notes follow the source presentation's wording and haven't been independently fact-checked.</div>
+  <div class="pager"><a class="btn alt" href="#history">← History</a><a class="btn" href="#moodboard">Mood Board →</a></div>
+</section>
+
+<!-- PAGE 05: MOOD BOARD -->
+<section class="page" id="moodboard" data-title="Mood Board">
+  <div class="num">05</div>
+  <div class="tag">The look</div>
+  <h2>Mood <em>Board</em></h2>
+  <div class="collage">
+    <figure class="photo a"><img src="assets/moodboard.jpg" alt="Mood board slide with album art, a signed guitar and live shots"><figcaption class="cap">The original mood board slide</figcaption></figure>
+    <figure class="photo b"><img src="assets/band-member.jpg" alt="Band member on stage"><figcaption class="cap">Warm stage light</figcaption></figure>
+    <figure class="photo c"><img src="assets/diamond-eyes.jpg" alt="Diamond Eyes cover"><figcaption class="cap">Black, white, one red accent</figcaption></figure>
+  </div>
+  <div class="pager"><a class="btn alt" href="#albums">← Albums</a><a class="btn" href="#home">Back to Home</a></div>
+</section>
+
+</main>
+
+<footer>
+  <span>DEFTONES · WEBSITE PROJECT COM 370</span>
+  <span>1988 — NOW · Presented by Nahyeim Roserie</span>
+</footer>
+
+<script>
+const pages=[...document.querySelectorAll('.page')];
+const links=[...document.querySelectorAll('.rail nav a')];
+function show(){
+  let id=location.hash.slice(1);
+  if(!pages.some(p=>p.id===id)) id='home';
+  pages.forEach(p=>p.classList.toggle('active',p.id===id));
+  links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+id));
+  const t=document.getElementById(id).dataset.title;
+  document.title=(t==='Home'?'Deftones':t+' | Deftones')+' | Fan Project';
+  window.scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('hashchange',show);
+show();
+</script>
+</body>
+</html>
